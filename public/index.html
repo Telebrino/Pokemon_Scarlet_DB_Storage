@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compra Sorter — GBC Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="chassis-grille" aria-hidden="true"></div>
+    <header class="gbc-header">
+      <span class="power-led" aria-hidden="true"></span>
+      <span class="power-label">POWER</span>
+      <h1>COMPRA SORTER</h1>
+      <span class="brand-tag">GBC EDITION</span>
+    </header>
+    <p class="subtitle">Cole os links, defina o orçamento e o sistema monta o plano de compras.</p>
+
+    <section class="card">
+      <h2>Orçamento</h2>
+      <form id="settings-form" class="settings-form">
+        <label>
+          <span>Quanto você pode investir por mês? (R$)</span>
+          <input type="number" id="monthly-budget" min="0" step="0.01" placeholder="0,00" />
+        </label>
+        <label>
+          <span>Quanto você já tem guardado? (R$)</span>
+          <input type="number" id="saved-amount" min="0" step="0.01" placeholder="0,00" />
+        </label>
+        <label>
+          <span>Prazo máximo para comprar tudo (meses, máx. 24)</span>
+          <input type="number" id="max-months" min="1" max="24" step="1" value="24" />
+        </label>
+        <label>
+          <span>CDI anual (%) — sua caixinha rende 100% do CDI</span>
+          <input type="number" id="cdi-annual" min="0" max="50" step="0.01" value="10.65" />
+        </label>
+        <button type="submit">Salvar orçamento</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Adicionar produto</h2>
+      <form id="add-form" class="add-form">
+        <input
+          type="url"
+          id="url-input"
+          name="url"
+          placeholder="https://loja.com/produto/..."
+          required
+          autocomplete="off"
+        />
+        <select id="priority-input" title="Prioridade">
+          <option value="5">Prioridade 5 — essencial</option>
+          <option value="4">Prioridade 4 — alta</option>
+          <option value="3" selected>Prioridade 3 — média</option>
+          <option value="2">Prioridade 2 — baixa</option>
+          <option value="1">Prioridade 1 — só se sobrar</option>
+        </select>
+        <button type="submit" id="add-btn">Adicionar</button>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="refresh-panel" hidden>
+      <div class="refresh-header">
+        <h2>Alterações desde a última visita</h2>
+        <button type="button" id="refresh-btn" class="ghost-btn">Atualizar agora</button>
+      </div>
+      <div id="refresh-summary" class="refresh-summary"></div>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Produtos</h2>
+        <span id="total" class="total">0 itens</span>
+      </div>
+      <ul id="product-list" class="product-list"></ul>
+      <p id="empty" class="empty">Nenhum produto adicionado ainda.</p>
+    </section>
+
+    <section class="card" id="plan-panel">
+      <h2>Plano de compras</h2>
+      <div id="plan-summary" class="plan-summary"></div>
+      <h3 class="plan-subtitle">Agenda sugerida</h3>
+      <ol id="plan-schedule" class="plan-schedule"></ol>
+      <div id="plan-unreachable" class="plan-unreachable"></div>
+    </section>
+
+    <footer class="gbc-controls" aria-hidden="true">
+      <div class="dpad">
+        <span class="dpad-arm up"></span>
+        <span class="dpad-arm right"></span>
+        <span class="dpad-arm down"></span>
+        <span class="dpad-arm left"></span>
+        <span class="dpad-center"></span>
+      </div>
+      <div class="ab-buttons">
+        <span class="ab-btn b"><span>B</span></span>
+        <span class="ab-btn a"><span>A</span></span>
+      </div>
+      <div class="start-select">
+        <span class="pill">SELECT</span>
+        <span class="pill">START</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
