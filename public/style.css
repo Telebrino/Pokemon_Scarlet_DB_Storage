@@ -104,7 +104,7 @@ body {
   border-radius: 50%;
 }
 .container::before { top: 10px; left: 10px; }
-.container::after  { bottom: 56px; right: 10px; }
+.container::after  { bottom: 10px; right: 10px; }
 
 /* -------------------------------------------
    Header (logo + LED de power)
@@ -116,31 +116,6 @@ body {
   gap: 10px;
   padding: 2px 2px 10px;
   flex-wrap: wrap;
-}
-
-.power-led {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--led-red);
-  box-shadow:
-    0 0 8px var(--led-red),
-    inset 1px 1px 0 #ffb3ad,
-    inset -1px -1px 0 #7a0a05,
-    0 0 0 2px #000;
-  animation: led-pulse 2.4s infinite;
-}
-@keyframes led-pulse {
-  0%, 100% { filter: brightness(1); }
-  50%      { filter: brightness(0.7); }
-}
-
-.power-label {
-  font-family: var(--font-pixel);
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: #e0d6f7;
-  text-transform: uppercase;
 }
 
 .gbc-header h1 {
@@ -660,87 +635,6 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .plan-unreachable ul { margin: 4px 0 0 18px; padding: 0; }
 
 /* -------------------------------------------
-   Controles decorativos (D-pad + A/B)
-   ------------------------------------------- */
-
-.gbc-controls {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 18px;
-  padding: 24px 12px 10px;
-  margin-top: 8px;
-  border-top: 2px dashed rgba(255,255,255,0.12);
-}
-
-.dpad {
-  position: relative;
-  width: 72px;
-  height: 72px;
-}
-.dpad-arm {
-  position: absolute;
-  background: #1b1230;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.15);
-}
-.dpad-arm.up    { top: 0; left: 50%; transform: translateX(-50%); width: 26px; height: 28px; border-radius: 4px 4px 0 0; }
-.dpad-arm.down  { bottom: 0; left: 50%; transform: translateX(-50%); width: 26px; height: 28px; border-radius: 0 0 4px 4px; }
-.dpad-arm.left  { top: 50%; left: 0; transform: translateY(-50%); width: 28px; height: 26px; border-radius: 4px 0 0 4px; }
-.dpad-arm.right { top: 50%; right: 0; transform: translateY(-50%); width: 28px; height: 26px; border-radius: 0 4px 4px 0; }
-.dpad-center {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 22px; height: 22px;
-  background: #1b1230;
-  border: 2px solid #000;
-}
-
-.ab-buttons {
-  display: flex;
-  gap: 14px;
-  justify-self: end;
-  transform: rotate(-18deg);
-}
-.ab-btn {
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ff7a77 0%, var(--btn-red) 50%, var(--btn-red-dark) 100%);
-  border: 3px solid #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    inset 0 -3px 0 rgba(0,0,0,0.4),
-    0 3px 0 #000;
-}
-.ab-btn span {
-  font-family: var(--font-pixel);
-  font-size: 12px;
-  color: #fff;
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
-}
-
-.start-select {
-  display: flex;
-  gap: 10px;
-  justify-self: center;
-  transform: rotate(-18deg);
-}
-.start-select .pill {
-  background: #1b1230;
-  color: #e0d6f7;
-  font-family: var(--font-pixel);
-  font-size: 6px;
-  letter-spacing: 1px;
-  padding: 5px 10px;
-  border: 2px solid #000;
-  border-radius: 10px;
-  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.4);
-}
-
-/* -------------------------------------------
    Responsivo
    ------------------------------------------- */
 
@@ -762,10 +656,4 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
     row-gap: 6px;
   }
   .plan-when { grid-column: 1 / -1; justify-self: start; }
-  .gbc-controls {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .start-select { grid-column: 1 / -1; justify-self: center; transform: none; }
-  .ab-buttons { transform: none; }
 }

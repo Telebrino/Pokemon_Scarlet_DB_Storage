@@ -1,0 +1,25 @@
+# Render.com deploy blueprint.
+# Para usar: clique no botão "Deploy to Render" no README, OU
+# crie um Web Service no Render apontando pra este repo — o Render lê este arquivo.
+services:
+  - type: web
+    name: compra-sorter
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Default: data.json na pasta do app. Em free tier o filesystem é efêmero,
+      # então a lista será resetada a cada redeploy/restart. Para persistir entre
+      # restarts: assine um disco no Render (ex.: 1 GB / US$ 1/mês), monte em
+      # /var/data e descomente abaixo:
+      # - key: DATA_FILE
+      #   value: /var/data/data.json
+    # disk:
+    #   name: compra-sorter-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

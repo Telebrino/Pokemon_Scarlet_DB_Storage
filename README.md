@@ -1,5 +1,7 @@
 # Compra Sorter
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Telebrino/Pokemon_Scarlet_DB_Storage)
+
 API + site que:
 1. Lê links de produtos, extrai **nome** e **preço** automaticamente.
 2. Mantém uma **lista persistente** com opção de apagar itens.
@@ -15,6 +17,22 @@ npm start
 ```
 
 Abra http://localhost:3000
+
+## Deploy online (Render.com — grátis)
+
+1. Clique no botão **Deploy to Render** acima (ou acesse https://render.com/deploy?repo=https://github.com/Telebrino/Pokemon_Scarlet_DB_Storage).
+2. Logue com GitHub e autorize o Render a ler o repo.
+3. O Render lê `render.yaml`, faz `npm install`, sobe o serviço e dá um URL fixo no formato `https://compra-sorter-XXXX.onrender.com`.
+4. Esse URL é permanente — pode compartilhar.
+
+**Caveats do free tier:**
+
+- **Cold start**: depois de ~15 min ocioso, o serviço hiberna. A primeira requisição leva ~30s para acordar; as seguintes são rápidas.
+- **Persistência**: o filesystem é **efêmero** — `data.json` é resetado a cada redeploy/restart. Para manter a lista entre reinícios:
+    - Assine um disco persistente no Render (~ US$ 1/mês para 1 GB), descomente o bloco `disk:` em `render.yaml` e descomente `DATA_FILE: /var/data/data.json` em `envVars`.
+    - Ou troque o storage para um banco hospedado (Supabase Postgres ou Upstash Redis no plano free) — exige uma pequena refatoração.
+
+A variável de ambiente `DATA_FILE` permite apontar o `data.json` para qualquer caminho (ex.: um volume montado).
 
 ## API
 

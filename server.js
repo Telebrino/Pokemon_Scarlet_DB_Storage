@@ -7,7 +7,9 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DATA_FILE = path.join(__dirname, 'data.json');
+// Pode ser apontado para um disco persistente (ex.: /var/data/data.json no Render)
+// via variável de ambiente DATA_FILE. Default = arquivo local na pasta do app.
+const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data.json');
 
 const DEFAULT_SETTINGS = {
   monthlyBudget: 0,
