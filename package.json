@@ -1,0 +1,19 @@
+{
+  "name": "compra-sorter",
+  "version": "1.0.0",
+  "description": "API e site que lê links de compras, extrai nome e preço, e monta lista de produtos.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "cheerio": "^1.0.0",
+    "express": "^4.21.1"
+  }
+}
